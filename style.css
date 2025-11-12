@@ -23,7 +23,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 2rem 4rem; /* Valor original / estándar */
+  padding: 2rem 4rem;
   opacity: 0;
   transition: opacity 0.6s ease-in-out;
   visibility: hidden;
@@ -52,8 +52,8 @@ body {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  width: 1.5rem; /* Valor original */
-  height: 1.5rem; /* Valor original */
+  width: 1.5rem;
+  height: 1.5rem;
   border: 2px solid #9CA3AF; 
   border-radius: 0.375rem;
   background-color: #E5E7EB;
