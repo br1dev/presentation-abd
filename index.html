@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentación Minería de Datos: Predictor de Éxitos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+
+    <script type="module" src="./index.js"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class", // Habilita el modo oscuro basado en una clase en el <html>
+        theme: {
+          extend: {},
+        },
+      };
+    </script>
+  </head>
+  <body class="h-full w-full overflow-hidden">
+    <div id="presentation-container" class="relative w-full h-full">
+      <div id="slide-1" class="slide active text-center">
+        <div class="max-w-4xl">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gradient">
+            Netflix Gasta $17 Mil Millones al Año...
+          </h1>
+          <h2 class="text-3xl md:text-5xl font-semibold step" data-step="1">
+            ¿Pero cómo eligen qué producir?
+          </h2>
+          <div
+            class="mt-12 text-xl text-gray-700 dark:text-gray-300 step"
+            data-step="2"
+          >
+            <p class="mb-4 text-3xl font-semibold">
+              Usando Minería de Datos para Predecir el Próximo Éxito (Antes de
+              que cueste millones).
+            </p>
+            <p class="text-lg text-gray-500 dark:text-gray-400">Grupo 4</p>
+            <p class="text-lg text-gray-500 dark:text-gray-400">
+              Bruno Nahuel Diaz, Luciano Catriel Donaire, Tomas Isaias Guanco,
+              Federico Gaston Chosco, Maria Lourdes Fuentes
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-2" class="slide">
+        <div class="max-w-5xl w-full">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center">
+            El Dilema: Saturación vs. Calidad
+          </h2>
+          <div class="light-card dark-card p-8 rounded-lg shadow-2xl">
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 mb-6 step step-active"
+              data-step="1"
+            >
+              El mercado del streaming está saturado. Ya no se gana con "más
+              películas", se gana con "mejores películas".
+            </p>
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 mb-6 step"
+              data-step="2"
+            >
+              <span class="font-bold text-yellow-500"
+                >Pregunta al público:</span
+              >
+              Si tuvieran 100 millones de dólares para "dar luz verde" a un
+              proyecto... ¿en qué se basarían? ¿Instinto?
+            </p>
+            <div
+              class="text-3xl text-center p-6 bg-gray-100 dark:bg-gray-900 rounded-lg step"
+              data-step="3"
+            >
+              ¿O se basarían en
+              <span class="font-black text-gradient">Datos</span>?
+            </div>
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 mt-6 step"
+              data-step="4"
+            >
+              <span class="font-bold text-cyan-600 dark:text-cyan-400"
+                >Nuestro Objetivo:</span
+              >
+              Construir un modelo para predecir la recepción del público (<code
+                class="text-yellow-600 dark:text-yellow-400"
+                >imdb_score</code
+              >) usando solo los metadatos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diapositiva 3: La Metodología (MEJORADA PARA AJUSTAR PANTALLA Y VISIBILIDAD) -->
+      <div id="slide-3" class="slide">
+        <div class="max-w-6xl w-full">
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-8 text-center text-cyan-600 dark:text-cyan-400"
+          >
+            Nuestro Proceso: Rigor Metodológico (CRISP-DM) ⚙️
+          </h2>
+
+          <div
+            class="flex flex-col md:flex-row items-start gap-8 light-card dark-card p-8 rounded-xl shadow-2xl"
+          >
+            <!-- Columna 1: Declaración y Valor -->
+            <div class="flex-1 space-y-4">
+              <p
+                class="text-xl font-semibold text-gray-900 dark:text-gray-200 step step-active"
+                data-step="1"
+              >
+                Para garantizar que este proyecto no sea un experimento, sino
+                una herramienta fiable, seguimos el estándar de la industria:
+              </p>
+
+              <div
+                class="p-3 bg-gray-100 dark:bg-gray-900 rounded-lg shadow-inner step"
+                data-step="2"
+              >
+                <h3 class="text-2xl font-black text-gradient mb-1">CRISP-DM</h3>
+                <p class="text-base text-gray-700 dark:text-gray-300">
+                  (Cross-Industry Standard Process for Data Mining)
+                </p>
+                <!-- Placeholder para el diagrama -->
+              </div>
+            </div>
+
+            <!-- Columna 2: Fases de Proceso y Enfoque -->
+            <div class="flex-1">
+              <h3
+                class="text-2xl font-bold mb-3 border-b pb-2 border-gray-300 dark:border-gray-700 text-cyan-700 dark:text-cyan-400 step step-active"
+                data-step="3"
+              >
+                Fases del Proyecto (Enfoque en la Preparación)
+              </h3>
+
+              <ul
+                class="list-disc list-inside text-lg space-y-2 text-gray-700 dark:text-gray-300"
+              >
+                <li class="step" data-step="3">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >1. Entendimiento del Negocio:</span
+                  >
+                  Definir el objetivo estratégico.
+                </li>
+                <li class="step" data-step="3">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >2. Entendimiento de los Datos:</span
+                  >
+                  Identificar los atributos clave.
+                </li>
+                <li
+                  class="step bg-yellow-100/20 dark:bg-yellow-900/40 p-1 rounded-md"
+                  data-step="3"
+                >
+                  <span class="font-bold text-red-600 dark:text-red-400"
+                    >3. Preparación de los Datos:</span
+                  >
+                  El <b>foco crítico</b>. Conversión de texto a números.
+                </li>
+                <li class="step" data-step="4">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >4. Modelado:</span
+                  >
+                  Selección de Random Forest.
+                </li>
+                <li class="step" data-step="4">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >5. Evaluación:</span
+                  >
+                  Usando Validación Cruzada para un resultado robusto.
+                </li>
+                <li class="step" data-step="4">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >6. Despliegue:</span
+                  >
+                  Trabajo Futuro (la implementación de la herramienta).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-4" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Fase 2: Entendiendo los Datos
+          </h2>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mb-6 step step-active"
+            data-step="1"
+          >
+            El primer paso fue entender a qué nos enfrentábamos. Descubrimos que
+            los datos se dividían en dos grupos:
+          </p>
+          <div class="grid md:grid-cols-2 gap-8 text-left">
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="2"
+            >
+              <h3
+                class="text-3xl font-bold text-green-600 dark:text-green-400 mb-4"
+              >
+                Datos "Fáciles" ✅
+              </h3>
+              <p class="text-xl">
+                Numéricos o categóricos simples. Listos para usar.
+              </p>
+              <code
+                class="block text-lg bg-gray-100 dark:bg-gray-900 p-2 rounded mt-2 text-black dark:text-white"
+                >title_type (ej: "movie")</code
+              >
+              <code
+                class="block text-lg bg-gray-100 dark:bg-gray-900 p-2 rounded mt-2 text-black dark:text-white"
+                >release_year (ej: 2020)</code
+              >
+              <code
+                class="block text-lg bg-gray-100 dark:bg-gray-900 p-2 rounded mt-2 text-black dark:text-white"
+                >age_certification</code
+              >
+            </div>
+
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="3"
+            >
+              <h3
+                class="text-3xl font-bold text-red-600 dark:text-red-400 mb-4"
+              >
+                Datos "Difíciles" ❌
+              </h3>
+              <p class="text-xl">
+                Texto no estructurado, valores múltiples. Inútiles en su forma
+                original.
+              </p>
+              <code
+                class="block text-lg bg-gray-100 dark:bg-gray-900 p-2 rounded mt-2 text-black dark:text-white"
+                >genre (ej: "comedy, drama")</code
+              >
+              <code
+                class="block text-lg bg-gray-100 dark:bg-gray-900 p-2 rounded mt-2 text-black dark:text-white"
+                >country (ej: "USA, UK")</code
+              >
+            </div>
+          </div>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mt-8 step"
+            data-step="4"
+          >
+            El éxito del proyecto dependía 100% de nuestra capacidad para
+            dominar los datos "difíciles".
+          </p>
+        </div>
+      </div>
+
+      <div id="slide-5" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Fase 3: El "Villano" del Preprocesamiento
+          </h2>
+          <div class="mt-8">
+            <h3 class="text-3xl font-bold step step-active" data-step="1">
+              ¿Cómo metemos esto en una ecuación?
+            </h3>
+            <div
+              class="text-4xl font-mono p-4 light-card dark-card mt-4 text-yellow-600 dark:text-yellow-300 shadow-xl step"
+              data-step="2"
+            >
+              "Comedy, Drama, International"
+            </div>
+            <p
+              class="text-2xl mt-4 text-gray-700 dark:text-gray-300 step"
+              data-step="3"
+            >
+              Cualquier modelo matemático (regresión, redes neuronales, etc.)
+              <span class="font-bold text-red-600 dark:text-red-400"
+                >no puede</span
+              >
+              interpretar esto. Es solo texto.
+            </p>
+            <p
+              class="text-2xl mt-4 text-gray-700 dark:text-gray-300 step"
+              data-step="4"
+            >
+              Aquí es donde la mayoría de los análisis se rinden o fallan.
+              <span class="font-bold text-cyan-600 dark:text-cyan-400"
+                >Pero aquí es donde nuestro proyecto brilla.</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-6" class="slide">
+        <div class="max-w-6xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Solución (Parte 1): De Texto Caótico a Inteligencia Numérica
+          </h2>
+          <div
+            class="flex flex-col md:flex-row items-center justify-around gap-4 text-lg md:text-xl"
+          >
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-lg text-center step step-active"
+              data-step="1"
+            >
+              <h3 class="text-xl font-bold text-red-600 dark:text-red-400 mb-2">
+                1. EL PROBLEMA
+              </h3>
+              <code class="text-yellow-600 dark:text-yellow-300"
+                >"Comedy, Drama"</code
+              >
+            </div>
+
+            <div class="text-center px-4 step" data-step="2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-16 w-16 text-cyan-600 dark:text-cyan-400 mx-auto"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+              <h3
+                class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mt-2"
+              >
+                2. EL PROCESO
+              </h3>
+              <p class="font-semibold">Vectorización<br />(Process Document)</p>
+            </div>
+
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-lg step"
+              data-step="3"
+            >
+              <h3
+                class="text-xl font-bold text-green-600 dark:text-green-400 mb-2"
+              >
+                3. LA SOLUCIÓN (Numérica)
+              </h3>
+              <table class="table-auto w-full text-center">
+                <thead>
+                  <tr class="text-gray-700 dark:text-gray-300">
+                    <th class="px-2 py-1">Comedy</th>
+                    <th class="px-2 py-1">Drama</th>
+                    <th class="px-2 py-1">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td
+                      class="px-2 py-1 text-2xl font-bold text-black dark:text-white"
+                    >
+                      1
+                    </td>
+                    <td
+                      class="px-2 py-1 text-2xl font-bold text-black dark:text-white"
+                    >
+                      1
+                    </td>
+                    <td
+                      class="px-2 py-1 text-2xl font-bold text-black dark:text-white"
+                    >
+                      0
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div
+            class="mt-12 text-2xl text-center max-w-3xl mx-auto step"
+            data-step="4"
+          >
+            <p>
+              ¡Convertimos el caos en
+              <span class="font-bold text-gradient">features</span> que el
+              modelo SÍ puede entender!
+            </p>
+            <p class="text-xl text-gray-500 dark:text-gray-400 mt-2">
+              (Este fue el paso indispensable para el éxito)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-7" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Solución (Parte 2): La Preparación Final
+          </h2>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mb-6 step step-active"
+            data-step="1"
+          >
+            El diablo está en los detalles. No bastaba con vectorizar, también
+            debíamos preparar el resto del dataset.
+          </p>
+          <div class="grid md:grid-cols-2 gap-8 text-left">
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="2"
+            >
+              <h3
+                class="text-3xl font-bold text-cyan-600 dark:text-cyan-400 mb-4"
+              >
+                Normalización del Label
+              </h3>
+              <p class="text-xl">
+                Usamos Normalize (Min-Max) en
+                <code class="text-yellow-600 dark:text-yellow-300"
+                  >imdb_score</code
+                >.
+              </p>
+              <p class="text-lg text-gray-700 dark:text-gray-300 mt-2">
+                ¿Por qué? Al convertir la escala de [1-10] a [0-1], nuestro
+                error (RMSE) se vuelve mucho más fácil de interpretar y
+                comparar.
+              </p>
+            </div>
+
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="3"
+            >
+              <h3
+                class="text-3xl font-bold text-cyan-600 dark:text-cyan-400 mb-4"
+              >
+                Definición de Roles
+              </h3>
+              <p class="text-xl">Usamos Set Role y Select Attributes.</p>
+              <p class="text-lg text-gray-700 dark:text-gray-300 mt-2">
+                Le dijimos al modelo:<br />
+                -
+                <code class="text-green-600 dark:text-green-400"
+                  >imdb_score</code
+                >
+                es el label (objetivo).<br />
+                - <code class="text-red-600 dark:text-red-400">id</code>,
+                <code class="text-red-600 dark:text-red-400">genre</code>,
+                <code class="text-red-600 dark:text-red-400">country</code>
+                (originales) debían ser excluidos.
+              </p>
+            </div>
+          </div>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mt-8 step"
+            data-step="4"
+          >
+            Un preprocesamiento meticuloso es la diferencia entre un modelo que
+            "funciona" y uno que es "confiable".
+          </p>
+        </div>
+      </div>
+
+      <div id="slide-8" class="slide">
+        <div class="max-w-5xl w-full">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center">
+            Fase 4: El Modelo - ¿Por qué Random Forest?
+          </h2>
+          <div class="light-card dark-card p-8 rounded-lg shadow-2xl">
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 mb-6 step step-active"
+              data-step="1"
+            >
+              Con los datos listos, elegimos Random Forest (Bosque Aleatorio).
+              No fue al azar, fue una elección estratégica.
+            </p>
+            <ul
+              class="list-disc list-inside text-xl space-y-4 text-gray-700 dark:text-gray-300"
+            >
+              <li class="step" data-step="2">
+                <span class="font-bold text-cyan-600 dark:text-cyan-400"
+                  >Maneja Alta Dimensionalidad:</span
+                >
+                Nuestro preprocesamiento creó
+                <span class="font-bold">cientos</span> de nuevas columnas (una
+                por cada género/país). Random Forest es excelente para manejar
+                esta "anchura" de datos sin problemas.
+              </li>
+              <li class="step" data-step="3">
+                <span class="font-bold text-cyan-600 dark:text-cyan-400"
+                  >Reduce el Sobreajuste (Overfitting):</span
+                >
+                Un solo árbol de decisión puede "memorizar" los datos. Pero un
+                bosque de 200 árboles (como el nuestro) promedia las opiniones,
+                resultando en predicciones mucho más estables y realistas.
+              </li>
+              <li class="step" data-step="4">
+                <span class="font-bold text-cyan-600 dark:text-cyan-400"
+                  >Captura Relaciones Complejas:</span
+                >
+                Es un modelo no lineal. Puede descubrir patrones que una
+                regresión lineal simple jamás encontraría (ej: "las 'Comedias'
+                en 'India' funcionan bien, pero las 'Comedias' en 'Francia'
+                no").
+              </li>
+            </ul>
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 mt-6 font-semibold text-center step"
+              data-step="5"
+            >
+              Era la herramienta correcta para este problema específico.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-9" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Fase 5: La Prueba de Fuego (Evaluación)
+          </h2>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mb-6 step step-active"
+            data-step="1"
+          >
+            ¿Cómo sabemos que el modelo es bueno y que no tuvimos suerte?
+          </p>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div
+              class="light-card dark-card p-8 rounded-lg shadow-lg opacity-60 step"
+              data-step="2"
+            >
+              <h3
+                class="text-4xl font-bold text-red-600 dark:text-red-400 mb-4"
+              >
+                Split Simple ❌
+              </h3>
+              <p class="text-2xl">(ej: 80% / 20%)</p>
+              <p class="text-xl text-gray-700 dark:text-gray-300 mt-4">
+                Propenso al sobreajuste y a la "suerte". Podrías obtener un buen
+                resultado por casualidad.
+              </p>
+            </div>
+
+            <div
+              class="light-card dark-card p-8 rounded-lg shadow-2xl border-4 border-cyan-400 scale-105 step"
+              data-step="3"
+            >
+              <h3
+                class="text-4xl font-bold text-cyan-600 dark:text-cyan-400 mb-4"
+              >
+                Validación Cruzada (10-Folds) ✅
+              </h3>
+              <p class="text-2xl">¡Rigor Estadístico!</p>
+              <p class="text-xl text-gray-700 dark:text-gray-300 mt-4">
+                Entrena y prueba el modelo 10 veces. Promedia los resultados.
+                Esto nos da una estimación fiable y robusta del rendimiento
+                real.
+              </p>
+            </div>
+          </div>
+          <p class="text-2xl mt-8 step" data-step="4">
+            No cruzamos los dedos,
+            <span class="font-bold text-gradient">hicimos ciencia</span>.
+          </p>
+        </div>
+      </div>
+
+      <div id="slide-10" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Los Resultados: ¿Por qué 0.33 es un ÉXITO?
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="light-card dark-card p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl text-gray-700 dark:text-gray-300">
+                R² (Coeficiente de Determinación)
+              </h3>
+              <p class="text-7xl font-black my-4 text-gradient">0.331</p>
+              <div
+                class="text-left text-lg text-gray-900 dark:text-gray-200 step step-active"
+                data-step="1"
+              >
+                <p>
+                  <span class="font-bold text-red-600 dark:text-red-400"
+                    >Objeción:</span
+                  >
+                  "¿Eso no es bajo?"
+                </p>
+                <p class="mt-2">
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >Respuesta:</span
+                  >
+                  ¡No! Estamos midiendo
+                  <span class="font-bold text-yellow-600 dark:text-yellow-400"
+                    >gusto humano</span
+                  >, no física. Explicar el 33.1% de un fenómeno subjetivo y
+                  caótico es un resultado
+                  <span class="font-bold">magnífico y accionable</span>.
+                </p>
+              </div>
+            </div>
+            <div class="light-card dark-card p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl text-gray-700 dark:text-gray-300">
+                RMSE (Error Cuadrático Medio)
+              </h3>
+              <p class="text-7xl font-black my-4 text-gradient">0.118</p>
+              <div
+                class="text-left text-lg text-gray-900 dark:text-gray-200 step"
+                data-step="2"
+              >
+                <p class="mt-2">
+                  Recordemos: Normalizamos el score a [0, 1]. Un error de 0.118
+                  en esa escala es
+                  <span class="font-bold text-green-600 dark:text-green-400"
+                    >notablemente bajo</span
+                  >.
+                </p>
+                <p class="mt-4 text-cyan-600 dark:text-cyan-400 font-semibold">
+                  (En la escala original de 1-10, nuestro error promedio es de
+                  solo ~1.2 puntos).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-11" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            ¡Vamos a Probarlo!
+          </h2>
+          <p class="text-2xl mb-6">
+            Ustedes son los ejecutivos. Creen una película.
+          </p>
+          <div
+            class="light-card dark-card p-8 rounded-lg shadow-2xl grid md:grid-cols-2 gap-8"
+          >
+            <div>
+              <h3
+                class="text-2xl font-bold mb-4 text-cyan-600 dark:text-cyan-400"
+              >
+                Elijan Géneros:
+              </h3>
+              <div
+                id="demo-genres"
+                class="grid grid-cols-2 gap-3 text-left text-lg"
+              >
+                <label
+                  for="g-action"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-action"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Action"
+                  />
+                  <span>Acción</span>
+                </label>
+                <label
+                  for="g-comedy"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-comedy"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Comedy"
+                  />
+                  <span>Comedia</span>
+                </label>
+                <label
+                  for="g-drama"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-drama"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Drama"
+                  />
+                  <span>Drama</span>
+                </label>
+                <label
+                  for="g-doc"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-doc"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Documentary"
+                  />
+                  <span>Documental</span>
+                </label>
+                <label
+                  for="g-thriller"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-thriller"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Thriller"
+                  />
+                  <span>Thriller</span>
+                </label>
+                <label
+                  for="g-anim"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="g-anim"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Animation"
+                  />
+                  <span>Animación</span>
+                </label>
+              </div>
+              <h3
+                class="text-2xl font-bold mt-6 mb-4 text-cyan-600 dark:text-cyan-400"
+              >
+                Elijan Países:
+              </h3>
+              <div
+                id="demo-countries"
+                class="grid grid-cols-2 gap-3 text-left text-lg"
+              >
+                <label
+                  for="c-usa"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="c-usa"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="USA"
+                  />
+                  <span>EE.UU.</span>
+                </label>
+                <label
+                  for="c-india"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="c-india"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="India"
+                  />
+                  <span>India</span>
+                </label>
+                <label
+                  for="c-japan"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="c-japan"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Japan"
+                  />
+                  <span>Japón</span>
+                </label>
+                <label
+                  for="c-spain"
+                  class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+                >
+                  <input
+                    id="c-spain"
+                    type="checkbox"
+                    class="demo-checkbox"
+                    value="Spain"
+                  />
+                  <span>España</span>
+                </label>
+              </div>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+              <button
+                id="predict-btn"
+                class="text-2xl font-bold bg-green-600 hover:bg-green-700 text-white py-4 px-8 rounded-lg shadow-lg transition-transform duration-200 hover:scale-105"
+              >
+                ¡PREDECIR SCORE!
+              </button>
+              <div id="prediction-container" class="mt-8 text-center hidden">
+                <p class="text-xl text-gray-700 dark:text-gray-300">
+                  El modelo predice un score de...
+                </p>
+                <div
+                  id="prediction-result"
+                  class="text-8xl font-black text-gradient mt-2"
+                >
+                  7.4
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xl mt-6">
+            Esto es lo que construimos: una herramienta para tomar decisiones
+            informadas por datos.
+          </p>
+        </div>
+      </div>
+
+      <div id="slide-12" class="slide">
+        <div class="max-w-5xl w-full text-center">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8 text-gradient">
+            Conclusión: El Valor Creado
+          </h2>
+          <div class="light-card dark-card p-8 rounded-lg shadow-2xl space-y-6">
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 step step-active"
+              data-step="1"
+            >
+              Nuestro trabajo no es solo un ejercicio académico. Es un prototipo
+              funcional de una herramienta de apoyo a la decisión estratégica.
+            </p>
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 step"
+              data-step="2"
+            >
+              Demostramos que es posible tomar el caos de los metadatos de una
+              película...
+            </p>
+            <p
+              class="text-2xl text-gray-900 dark:text-gray-200 step"
+              data-step="3"
+            >
+              ...aplicar un proceso riguroso de minería de datos...
+            </p>
+            <p
+              class="text-3xl font-bold text-black dark:text-white step"
+              data-step="4"
+            >
+              ...y entregar un predictor
+              <span class="text-cyan-600 dark:text-cyan-400">fiable</span>,
+              <span class="text-cyan-600 dark:text-cyan-400">preciso</span> y
+              <span class="text-cyan-600 dark:text-cyan-400">validado</span> que
+              puede reducir el riesgo financiero y optimizar un catálogo de
+              miles de millones de dólares.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-13" class="slide">
+        <div class="max-w-5xl w-full">
+          <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center">
+            Fase 6: El Futuro (Es Escalable)
+          </h2>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mb-6 text-center step step-active"
+            data-step="1"
+          >
+            Esto es solo el comienzo. El modelo es sólido, pero puede ser aún
+            mejor.
+          </p>
+          <div class="grid md:grid-cols-2 gap-8 text-left">
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="2"
+            >
+              <h3
+                class="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-4"
+              >
+                Más Datos, Más Precisión
+              </h3>
+              <p class="text-xl">
+                El próximo paso lógico es añadir más features para aumentar el
+                R²:
+              </p>
+              <ul
+                class="list-disc list-inside text-lg space-y-2 text-gray-700 dark:text-gray-300 mt-2"
+              >
+                <li>
+                  <code class="text-yellow-600 dark:text-yellow-300"
+                    >imdb_votes</code
+                  >
+                  (¿La popularidad predice calidad?)
+                </li>
+                <li>
+                  <code class="text-yellow-600 dark:text-yellow-300"
+                    >Actores</code
+                  >
+                  y
+                  <code class="text-yellow-600 dark:text-yellow-300"
+                    >Directores</code
+                  >
+                  (Vectorizarlos igual que el género)
+                </li>
+                <li>Presupuesto (Si se consiguen los datos)</li>
+              </ul>
+            </div>
+
+            <div
+              class="light-card dark-card p-6 rounded-lg shadow-xl border border-gray-300 dark:border-gray-700 step"
+              data-step="3"
+            >
+              <h3
+                class="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-4"
+              >
+                PLN Avanzado
+              </h3>
+              <p class="text-xl">
+                Usar técnicas de Procesamiento de Lenguaje Natural (PLN) sobre
+                la columna
+                <code class="text-yellow-600 dark:text-yellow-300"
+                  >description</code
+                >.
+              </p>
+              <p class="text-lg text-gray-700 dark:text-gray-300 mt-2">
+                ¿Las descripciones que mencionan "amor" y "venganza" tienen
+                mejor score que las que mencionan "guerra" y "dolor"? El modelo
+                podría aprenderlo.
+              </p>
+            </div>
+          </div>
+          <p
+            class="text-2xl text-gray-700 dark:text-gray-300 mt-8 text-center step"
+            data-step="4"
+          >
+            Construimos una base sólida lista para escalar.
+          </p>
+        </div>
+      </div>
+
+      <div id="slide-14" class="slide text-center">
+        <h1 class="text-8xl font-black text-gradient mb-8">Gracias.</h1>
+        <h2 class="text-5xl font-semibold">¿Preguntas?</h2>
+      </div>
+    </div>
+
+    <div
+      id="slide-counter"
+      class="fixed top-6 right-6 text-lg text-gray-500 dark:text-gray-400 z-10"
+    >
+      1 / 14
+    </div>
+
+    <button
+      id="theme-toggle"
+      class="fixed bottom-6 left-6 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 p-3 rounded-lg z-10 transition-all nav-btn"
+    >
+      <svg
+        id="theme-icon-moon"
+        class="h-6 w-6"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+        />
+      </svg>
+      <svg
+        id="theme-icon-sun"
+        class="h-6 w-6 hidden"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+        />
+      </svg>
+    </button>
+
+    <button
+      id="prev-btn"
+      class="fixed bottom-6 left-24 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-bold py-3 px-6 rounded-lg z-10 transition-all nav-btn"
+    >
+      &larr; Anterior
+    </button>
+    <button
+      id="next-btn"
+      class="fixed bottom-6 right-6 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg z-10 transition-all nav-btn"
+    >
+      Siguiente &rarr;
+    </button>
+  </body>
+</html>
