@@ -10,6 +10,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- LÓGICA DE DIAPOSITIVAS ---
 
+  function updateCardColors() {
+    // Ajustar colores de las tarjetas (cards) para el modo actual
+    const activeSlide = slides[currentSlide];
+    if (!activeSlide) return;
+
+    const cards = activeSlide.querySelectorAll(".light-card, .dark-card");
+    const isDark = document.documentElement.classList.contains("dark");
+    cards.forEach((card) => {
+      if (isDark) {
+        card.classList.remove("light-card");
+        card.classList.add("dark-card");
+      } else {
+        card.classList.remove("dark-card");
+        card.classList.add("light-card");
+      }
+    });
+  }
+
   function showSlide(index) {
     // Ocultar diapositiva anterior
     const oldSlide = slides[currentSlide];
@@ -39,18 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentStep = steps.length;
       }
 
-      // Ajustar colores de las tarjetas (cards) para el modo actual
-      const cards = newSlide.querySelectorAll(".light-card, .dark-card");
-      const isDark = document.documentElement.classList.contains("dark");
-      cards.forEach((card) => {
-        if (isDark) {
-          card.classList.remove("light-card");
-          card.classList.add("dark-card");
-        } else {
-          card.classList.remove("dark-card");
-          card.classList.add("light-card");
-        }
-      });
+      updateCardColors();
     }
   }
 
@@ -93,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // --- LÓGICA DE LA DEMO (Diapositiva 11) ---
+  // --- LÓGICA DE LA DEMO (Diapositiva 12) ---
   const predictBtn = document.getElementById("predict-btn");
   const predictionContainer = document.getElementById("prediction-container");
   const predictionResult = document.getElementById("prediction-result");
@@ -152,25 +159,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeIconSun = document.getElementById("theme-icon-sun");
   const docElement = document.documentElement; // El <html> tag
 
-  function updateThemeUI(isDark) {
+  function updateThemeIcons(isDark) {
     if (isDark) {
-      docElement.classList.add("dark");
       themeIconMoon.classList.add("hidden");
       themeIconSun.classList.remove("hidden");
     } else {
-      docElement.classList.remove("dark");
       themeIconMoon.classList.remove("hidden");
       themeIconSun.classList.add("hidden");
     }
-
-    // Refrescar la slide actual para que las tarjetas se reajusten
-    showSlide(currentSlide);
   }
 
   function toggleTheme() {
     const isDark = docElement.classList.contains("dark");
-    updateThemeUI(!isDark);
-    localStorage.setItem("theme", !isDark ? "dark" : "light");
+    const newIsDark = !isDark;
+
+    if (newIsDark) {
+      docElement.classList.add("dark");
+    } else {
+      docElement.classList.remove("dark");
+    }
+
+    updateThemeIcons(newIsDark);
+    localStorage.setItem("theme", newIsDark ? "dark" : "light");
+    showSlide(currentSlide); // Refrescar la slide para actualizar colores de cards
   }
 
   // Listener para el botón
@@ -179,13 +190,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Cargar tema al iniciar
   const savedTheme = localStorage.getItem("theme");
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let initialIsDark = false;
 
   if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-    updateThemeUI(true);
-  } else {
-    updateThemeUI(false);
+    initialIsDark = true;
   }
 
-  // Iniciar en la primera diapositiva (se llama después de updateThemeUI para cargar colores)
+  if (initialIsDark) {
+    docElement.classList.add("dark");
+  }
+
+  updateThemeIcons(initialIsDark);
+
+  // Iniciar en la primera diapositiva
   showSlide(0);
 });
